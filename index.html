@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>基本情報技術者 科目A 過去問ラボ｜基本情報技術者試験 科目Aの過去問を無料で演習（科目A公開問題4回分・旧午前5回分・計480問）</title>
+<meta name="description" content="基本情報技術者試験 科目Aの過去問（IPA公開の科目A公開問題と旧午前試験、科目A公開問題4回分・旧午前5回分・計480問）を無料で演習。回ごとの本番形式とランダム演習、分野別の正答率、付箋での復習、電卓・メモ機能付き。">
+<meta property="og:title" content="基本情報技術者 科目A 過去問ラボ｜基本情報技術者試験 科目Aの過去問を無料で演習（科目A公開問題4回分・旧午前5回分・計480問）">
+<meta property="og:description" content="基本情報技術者試験 科目Aの過去問（IPA公開の科目A公開問題と旧午前試験、科目A公開問題4回分・旧午前5回分・計480問）を無料で演習。回ごとの本番形式とランダム演習、分野別の正答率、付箋での復習、電卓・メモ機能付き。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="top"><div class="in"><a class="logo" href="index.html">基本情報技術者 科目A 過去問ラボ</a><nav class="nav" aria-label="メニュー"><a href="index.html" aria-current="page">演習</a><a href="technology.html">テクノロジ系</a><a href="management.html">マネジメント系</a><a href="strategy.html">ストラテジ系</a><a href="terms.html">頻出用語</a></nav></div></div>
+<main class="wrap">
+<header class="pg" id="homeTop"><h1>基本情報技術者 科目A 過去問演習</h1><div class="tally" id="tally" aria-live="polite"></div></header>
+<div id="home">
+<p class="intro">IPAが公開している基本情報技術者試験の科目A公開問題と旧午前試験の過去問を、本番形式やランダム演習で解けます。IPAは、科目Aの出題範囲を従来の午前試験に準じるとしています。そのため、科目Aの公開問題に加えて、旧午前試験（平成21年度〜令和元年度）の過去問も演習できるようにしています。分野別の正答率と付箋で、苦手を効率よく復習できます。</p>
+<p class="hint notice">科目B（擬似言語などのアルゴリズム問題）の演習は準備中です。</p>
+<div class="entries" id="entries"><div class="card empty loading" role="status">過去問データを読み込んでいます…</div></div>
+<div class="pick">
+ <section class="card pick-card" aria-labelledby="hExam"><h2 id="hExam">回を選んで本番形式</h2>
+  <p class="hint">選んだ回を問1から順番に解きます（旧午前は80問、科目A公開問題は20問）。途中でやめても、このブラウザに保存され続きから再開できます。最後に分野別の正答率と、合格の目安（正答率60%）に届いているかを表示します。</p>
+  <div class="field"><label for="fExam">回</label><select id="fExam" data-needs-data disabled><option>読み込み中…</option></select></div>
+  <p id="examStat" class="hint" role="status"></p>
+  <div class="acts"><button type="button" class="go" id="examGo" data-needs-data disabled>この回を解く</button><button type="button" id="examNew" hidden>最初から解き直す</button></div>
+ </section>
+ <section class="card pick-card" aria-labelledby="hRand"><h2 id="hRand">条件を選んでランダム演習</h2>
+  <details class="ypick" id="yPick">
+   <summary><span class="ylab">回（複数選択可）</span><span class="ysum" id="ySum">読み込み中…</span></summary>
+   <div class="yquick" role="group" aria-label="回のクイック選択">
+    <button type="button" data-q="all">すべて選択</button><button type="button" data-q="none">すべて解除</button>
+    <button type="button" data-q="3">直近3回</button><button type="button" data-q="5">直近5回</button>
+    <button type="button" data-q="pub">公開問題だけ</button><button type="button" data-q="am">旧午前だけ</button>
+   </div>
+   <fieldset class="ylist"><legend class="vh">出題する回</legend><div id="yList"></div></fieldset>
+  </details>
+  <fieldset class="fpick"><legend>分野（複数選択可）</legend>
+   <div class="chips" id="fList"><label><input type="checkbox" value="T" checked><span>テクノロジ系</span></label><label><input type="checkbox" value="M" checked><span>マネジメント系</span></label><label><input type="checkbox" value="S" checked><span>ストラテジ系</span></label></div>
+  </fieldset>
+  <div class="wrow" id="wRow" hidden><label><input type="checkbox" id="fWeight" checked><span>頻出用語を優先して出題<small>過去の試験で何度も出ている用語を含む問題が出やすくなります</small></span></label></div>
+  <div class="fields">
+   <div class="field"><label for="fMode">絞り込み</label><select id="fMode"><option value="all">すべて</option><option value="sticky">付箋の問題</option><option value="wrong">前回間違えた問題</option><option value="new">未回答の問題</option></select></div>
+   <div class="field"><label for="fCount">問題数</label><select id="fCount"><option>10</option><option>20</option><option>50</option><option value="60">60（科目Aと同じ数）</option><option value="999">全部</option></select></div>
+  </div>
+  <p class="hint pickcount" id="pickCount" role="status" aria-live="polite"></p>
+  <div class="acts"><button type="button" class="go" id="start" data-needs-data disabled>この条件で始める</button></div>
+ </section>
+</div>
+<p class="hint notice">過去問はIPA公開の基本情報技術者試験 科目A公開問題と旧午前試験の問題です（著作権はIPA）。Web表示のため、表や図の文章化など一部を改変しています。</p>
+</div>
+<div id="main" hidden data-src="js/kakomon.js?v=8b94fb8813" data-terms="js/terms.js?v=e4279d981f"></div>
+<noscript><div class="card empty">このページの問題を解くにはJavaScriptを有効にしてください。</div></noscript>
+
+<section class="art">
+<h2>このサイトについて</h2>
+<p>基本情報技術者試験（FE）の科目A対策のための、無料の過去問演習サイトです。IPA（独立行政法人情報処理推進機構）が公開している科目Aの公開問題と旧午前試験の問題（<span data-kcount>科目A公開問題4回分・旧午前5回分・計480問</span>）を、テクノロジ系・マネジメント系・ストラテジ系の分野別に解けます。</p>
+<p>「本番形式」では、回を1つ選んで問1から順番に解き、最後に分野別の正答率と、合格の目安（正答率60%）に届いているかを確認できます。途中で中断しても、続きから再開できます。「ランダム演習」では、選んだ回・分野の問題を混ぜて出題します。</p>
+<p>間違えた問題には「付箋」を貼っておき、あとで付箋の問題や前回間違えた問題だけを解き直せます。問題を解く画面の「電卓・メモ」からは、答え合わせに使える電卓と、計算の途中経過などを書けるメモ帳を開けます（本番の試験では電卓は使えません）。答えたあとは、解説の下にその問題専用のメモを残せます。分野ごとの重要用語は、上のメニューの各分野ページにまとめています。</p>
+
+<h2>基本情報技術者試験 科目Aの概要</h2>
+<div class="facts">
+<div><b>90分</b>試験時間</div>
+<div><b>60問</b>四肢択一式</div>
+<div><b>600点以上</b>合格基準（1,000点満点）</div>
+<div><b>IRT方式</b>採点方式</div>
+</div>
+<p>基本情報技術者試験は科目Aと科目Bで構成され、科目A・科目Bのそれぞれで600点以上（各1,000点満点）をとると合格です。採点はIRT（項目応答理論）に基づく方式で、問題ごとの配点は公表されていないため、正答率がそのまま得点になるわけではありません。当サイトでは正答率60%を合格の目安として表示しますが、あくまで目安です。分野別の足切りはありません。</p>
+<p>旧午前試験は80問で、テクノロジ系50問、マネジメント系10問、ストラテジ系20問の構成でした。科目Aもテクノロジ系が中心です。試験はパソコンで解答するCBT方式です。受験日や申込方法、最新の出題範囲は、必ず<a href="https://www.ipa.go.jp/shiken/kubun/fe.html" rel="noopener">IPA（情報処理推進機構）の公式サイト</a>で確認してください。</p>
+
+<h2>効率のよい使い方</h2>
+<ol>
+<li>まず「最新回で腕試し」で科目A公開問題を本番形式で解き、今の実力と分野別の正答率をつかむ。</li>
+<li>間違えた問題は解説を読み、必要なら「付箋」を貼る。</li>
+<li>正答率が低い分野は、分野別の用語解説ページを読んでから「苦手分野を集中演習」で解き直す。</li>
+<li>旧午前の回を本番形式で1回分ずつ解き、正答率60%を安定して超えられるようにする。</li>
+<li>試験直前は「付箋」と「前回間違えた」問題を繰り返す。</li>
+</ol>
+<h2>過去問題の出典と著作権</h2>
+<p>「過去問」は、独立行政法人情報処理推進機構（IPA）が公開している基本情報技術者試験の科目A公開問題と、平成21年度〜令和元年度の午前試験の問題を、問題ごとに出典を明記して掲載しています。過去問題の著作権はIPAに帰属します。Webで解きやすくするため、表や図を文章で表した箇所など、一部の表記を改変しています（改変した問題には、その旨を表示しています）。原文はIPAが公開している問題冊子（PDF）で確認できます。解説と用語解説は当サイトが独自に作成したものです。当サイトはIPAとは関係のない個人が運営する非公式の学習サイトで、IPAによる承認・監修は受けていません。</p>
+<h2>学習記録の削除</h2>
+<p class="hint">成績・付箋・本番形式の途中経過・メモは、お使いのブラウザの中だけに保存され、外部には送信されません。「成績・付箋・途中経過」の削除ではメモは消えません。メモを消すときは「メモをすべて削除」を使ってください。</p>
+<p class="resets"><button type="button" id="reset">このブラウザの成績・付箋・途中経過をすべて削除</button> <span id="rmsg" class="hint" role="status"></span></p>
+<p class="resets"><button type="button" id="resetMemo">このブラウザのメモをすべて削除</button> <span id="rmsg2" class="hint" role="status"></span></p>
+</section>
+</main>
+<footer class="foot"><div class="in"><span>© ラボ管理人（過去問題の著作権は独立行政法人情報処理推進機構に帰属します） ／ 最終更新 2026年12月8日</span>
+<nav aria-label="サイト情報"><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></nav></div></footer>
+<script src="js/app.js"></script>
+</body>
+</html>

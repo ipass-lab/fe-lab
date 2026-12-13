@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>テクノロジ系の重要用語まとめ｜基本情報技術者 科目A 過去問ラボ</title>
+<meta name="description" content="基本情報技術者試験 科目Aのテクノロジ系（基礎理論・アルゴリズム・コンピュータシステム・データベース・ネットワーク・セキュリティ・開発技術の重要用語）を分かりやすくまとめた解説ページ。">
+<meta property="og:title" content="テクノロジ系の重要用語まとめ｜基本情報技術者 科目A 過去問ラボ">
+<meta property="og:description" content="基本情報技術者試験 科目Aのテクノロジ系（基礎理論・アルゴリズム・コンピュータシステム・データベース・ネットワーク・セキュリティ・開発技術の重要用語）を分かりやすくまとめた解説ページ。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="top"><div class="in"><a class="logo" href="index.html">基本情報技術者 科目A 過去問ラボ</a><nav class="nav" aria-label="メニュー"><a href="index.html">演習</a><a href="technology.html" aria-current="page">テクノロジ系</a><a href="management.html">マネジメント系</a><a href="strategy.html">ストラテジ系</a><a href="terms.html">頻出用語</a></nav></div></div>
+<main class="wrap art">
+<h1>テクノロジ系の重要用語まとめ</h1>
+<p class="lead">テクノロジ系は、基礎理論、データ構造とアルゴリズム、コンピュータの構成とOS、データベース、ネットワーク、情報セキュリティ、開発技術などを問う分野です。旧午前試験では80問中50問がテクノロジ系で、科目Aでも中心になります。本番では電卓を使えないので、基数変換や稼働率などの計算は手計算に慣れておきましょう。</p>
+<ul class="toc"><li><a href="#sec1">基礎理論</a></li><li><a href="#sec2">データ構造とアルゴリズム</a></li><li><a href="#sec3">コンピュータシステムとOS</a></li><li><a href="#sec4">データベース</a></li><li><a href="#sec5">ネットワーク</a></li><li><a href="#sec6">情報セキュリティ</a></li><li><a href="#sec7">開発技術</a></li></ul>
+<h2 id="sec1">基礎理論</h2>
+<table class="stack"><thead><tr><th>用語</th><th>ポイント</th></tr></thead><tbody><tr><td>基数変換</td><td>2進数の各桁は右から1、2、4、8…の重みを持つ（2進数1101は8＋4＋1＝13）。小数部は0.5、0.25、0.125…の重み。2進数を4桁ずつ区切ると16進数1桁、3桁ずつ区切ると8進数1桁になる。</td></tr><tr><td>2の補数</td><td>負の数の表し方。正の数の全ビットを反転して1を足す。nビットで−2のn−1乗〜2のn−1乗−1を表せる（8ビットなら−128〜＋127）。</td></tr><tr><td>論理演算</td><td>AND（論理積）は両方1で1、OR（論理和）はどちらかが1で1、XOR（排他的論理和）は異なるときだけ1。ビットマスクでは、ANDで特定のビットを取り出し、ORで特定のビットを1にする。</td></tr></tbody></table><h2 id="sec2">データ構造とアルゴリズム</h2>
+<table class="stack"><thead><tr><th>用語</th><th>ポイント</th></tr></thead><tbody><tr><td>スタックとキュー</td><td>スタックは後入れ先出し（LIFO）で、関数呼出しの戻り先の管理や逆ポーランド記法の計算に使う。キューは先入れ先出し（FIFO）で、待ち行列に使う。</td></tr><tr><td>2分探索木</td><td>各節について、左の部分木の値は節より小さく、右の部分木の値は節より大きい2分木。中間順（左→節→右）にたどると昇順に並ぶ。</td></tr><tr><td>探索と整列の計算量</td><td>線形探索の比較回数はデータ数nに比例し、2分探索（整列済みのデータが前提）は最大でおよそlog₂n回。整列は、バブル・選択・挿入ソートがO(n²)、マージソート・ヒープソートとクイックソート（平均）はO(n log n)。</td></tr></tbody></table><h2 id="sec3">コンピュータシステムとOS</h2>
+<table class="stack"><thead><tr><th>用語</th><th>ポイント</th></tr></thead><tbody><tr><td>クロック周波数・CPI・MIPS</td><td>1命令の平均実行時間＝CPI（1命令あたりのクロック数）÷クロック周波数。1GHzでCPIが4なら4ナノ秒。MIPSは1秒間に実行できる命令数を百万単位で表したもの。</td></tr><tr><td>キャッシュメモリ</td><td>CPUと主記憶の速度差を埋める高速なメモリ。実効アクセス時間＝キャッシュのアクセス時間×ヒット率＋主記憶のアクセス時間×(1−ヒット率)。</td></tr><tr><td>仮想記憶（ページング）</td><td>プログラムをページ単位で主記憶と補助記憶の間で入れ替える。主記憶にないページを参照するとページフォールトが起きる。追い出すページの選び方にLRU（最後に参照されてから最も時間がたったもの）やFIFOがある。</td></tr><tr><td>稼働率</td><td>MTBF÷(MTBF＋MTTR)。装置を直列につなぐと全体の稼働率は各装置の稼働率の積、並列（どちらかが動けばよい）なら1−(1−A)×(1−B)。</td></tr></tbody></table><h2 id="sec4">データベース</h2>
+<table class="stack"><thead><tr><th>用語</th><th>ポイント</th></tr></thead><tbody><tr><td>正規化</td><td>第1正規形は繰返し項目をなくす。第2正規形は主キーの一部への関数従属（部分関数従属）をなくす。第3正規形は主キー以外の項目への関数従属（推移的関数従属）をなくす。</td></tr><tr><td>SQL</td><td>SELECT 列 FROM 表 WHERE 条件 で行を取り出す。GROUP BY でグループごとに集計し、グループに対する条件は HAVING で指定する。</td></tr><tr><td>トランザクション</td><td>原子性・一貫性・独立性・耐久性（ACID特性）を満たす処理の単位。同時更新の矛盾はロック（排他制御）で防ぎ、互いにロックの解除を待ち合うとデッドロックになる。障害時はログを使ってロールバック（更新前に戻す）やロールフォワード（更新後の状態を再現する）を行う。</td></tr></tbody></table><h2 id="sec5">ネットワーク</h2>
+<table class="stack"><thead><tr><th>用語</th><th>ポイント</th></tr></thead><tbody><tr><td>OSI参照モデル・TCP/UDP</td><td>ネットワーク層ではIPアドレスで経路を選び（ルータ）、データリンク層ではMACアドレスで隣の機器に届ける（スイッチ）。トランスポート層のTCPは信頼性を重視するコネクション型、UDPはコネクションレス型。</td></tr><tr><td>サブネットマスク</td><td>IPアドレスのネットワーク部とホスト部を分ける。/24（255.255.255.0）ならホスト部は8ビットで、ホストに割り当てられるアドレスは2の8乗−2＝254個（ホスト部が全て0と全て1のアドレスを除く）。</td></tr><tr><td>DNS／DHCP／NAPT</td><td>DNSはドメイン名とIPアドレスの対応付け、DHCPはIPアドレスなどの自動割当て。NAPTはIPアドレスとポート番号を変換し、1つのグローバルIPアドレスを複数の端末で共有する。</td></tr></tbody></table><h2 id="sec6">情報セキュリティ</h2>
+<table class="stack"><thead><tr><th>用語</th><th>ポイント</th></tr></thead><tbody><tr><td>共通鍵暗号と公開鍵暗号</td><td>共通鍵暗号（AESなど）は暗号化と復号に同じ鍵を使い、処理が速い。公開鍵暗号（RSAなど）は受信者の公開鍵で暗号化し、受信者の秘密鍵で復号する。</td></tr><tr><td>デジタル署名と認証局</td><td>送信者の秘密鍵で署名し、受信者は送信者の公開鍵で検証する。改ざんとなりすましを検知できる。公開鍵が本人のものであることは、認証局（CA）が発行するデジタル証明書で確かめる。</td></tr><tr><td>ハッシュ関数</td><td>任意の長さのデータから固定長の値（ハッシュ値）を求める。ハッシュ値から元のデータを求めることは困難（一方向性）。改ざんの検知などに使う。SHA-256など。</td></tr><tr><td>主な攻撃と対策</td><td>SQLインジェクション（不正なSQL文を実行させる。対策はプレースホルダ）、クロスサイトスクリプティング（不正なスクリプトを実行させる。対策は出力時のエスケープ）、DDoS攻撃、標的型攻撃など。</td></tr></tbody></table><h2 id="sec7">開発技術</h2>
+<table class="stack"><thead><tr><th>用語</th><th>ポイント</th></tr></thead><tbody><tr><td>テスト技法</td><td>ブラックボックステストでは同値分割・境界値分析でテストデータを選ぶ。ホワイトボックステストでは命令網羅・判定条件網羅（分岐網羅）・条件網羅などで内部の経路を確かめる。</td></tr><tr><td>オブジェクト指向</td><td>カプセル化（データと手続をまとめて内部を隠す）、継承（上位クラスの性質を下位クラスが引き継ぐ）、多態性（同じメッセージに対してクラスごとに異なる動作をする）。</td></tr></tbody></table>
+<div class="cta"><span>用語を確認したら、テクノロジ系の問題で理解度をチェックしましょう。</span><a href="index.html?field=T">テクノロジ系の問題を解く</a></div>
+</main>
+<footer class="foot"><div class="in"><span>© ラボ管理人（過去問題の著作権は独立行政法人情報処理推進機構に帰属します） ／ 最終更新 2026年12月8日</span>
+<nav aria-label="サイト情報"><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></nav></div></footer>
+</body>
+</html>
