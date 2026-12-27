@@ -232,6 +232,7 @@ function answer(i){
   const tags=qt.length?`<div class="tterms"><span class="hint">この問題の頻出用語（タップでその用語の問題を演習）</span><div class="ttags">${qt.map(t=>`<a class="ttag" href="index.html?term=${encodeURIComponent(t.t)}" data-term="${esc(t.t)}">${esc(t.t)}<small>${t.exams}回</small></a>`).join('')}</div></div>`:'';
   $('after').innerHTML=`<div class="exp" role="status"><h3 class="${ok?'ok':'ng'}">${head}</h3>${body}</div>${tags}
     <div class="qmemo"><label for="qm">この問題のメモ</label><textarea id="qm" rows="3" maxlength="2000" placeholder="覚えておきたいことを書くと、自動で保存されます"></textarea><span class="hint" id="qms" role="status"></span></div>`;
+  if(window.FEAnim)window.FEAnim.mount($('after').querySelector('.exp'),q.id);
   bindQMemo(q.id);
   $('after').querySelectorAll('[data-term]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();flushMemo();startTerm(a.dataset.term)}));
   const nx=$('nx');nx.disabled=false;nx.focus({preventScroll:true});
