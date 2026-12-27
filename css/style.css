@@ -287,3 +287,29 @@ input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(-
 @media(prefers-reduced-motion:reduce){.prog i,.m i{transition:none}}
 .missd summary{list-style:none}.missd summary::-webkit-details-marker{display:none}
 .missd summary::before{content:"▸";margin-right:8px;color:var(--mut)}.missd[open] summary::before{content:"▾"}
+
+/* ---------- 動きで見る解説（js/anim.js） ---------- */
+.an{margin-top:12px}
+.an-open,.an-b{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--deep);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.an-open{border-color:var(--ok);color:var(--ok)}
+.an-box{margin-top:10px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--deep)}
+.an-box[hidden]{display:none}
+.an-svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.an-e polyline{stroke:#777;stroke-width:1.6;transition:stroke .3s,stroke-width .3s}
+.an-e .an-h{fill:#777;transition:fill .3s}
+.an-dm polyline{stroke-dasharray:5 5}
+.an-e.on polyline{stroke:#fff;stroke-width:2.2}
+.an-e.on .an-h{fill:#fff}
+.an-e.win polyline{stroke:var(--ok);stroke-width:3.4}
+.an-e.win .an-h{fill:var(--ok)}
+.an-l,.an-v{font-size:17px;fill:#ddd}
+.an-l{paint-order:stroke;stroke:var(--deep);stroke-width:5px;stroke-linejoin:round}
+.an-l.win{fill:var(--ok)}
+.an-l.chg{fill:#ffe27a;font-weight:700}
+.an-c{fill:var(--card);stroke:#999;stroke-width:1.6;transition:stroke .3s}
+.an-c.cur{stroke:var(--ok);stroke-width:3.4}
+.an-v{fill:#fff;font-weight:700}
+.an-cap{min-height:5.4em;margin:12px 0;line-height:1.8;color:#e8e8e8}
+.an-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.an-n{margin-left:auto;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){.an-e polyline,.an-e .an-h,.an-c{transition:none}}
